@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -57,8 +58,8 @@ button:hover { filter: brightness(1.2); }
     color: white;
 }
 
-/* ONLY SIGN IN / SIGN OUT TURNS YELLOW */
-#signInBtn:focus {
+/* SELECTED NAVIGATION BUTTON */
+.navbtn.active {
     color: #ffeb3b;
 }
 
@@ -256,9 +257,11 @@ button:hover { filter: brightness(1.2); }
     <div class="logo">🔴 REDSTONE<span>PROYT</span></div>
 
     <div class="navright">
-        <button class="navbtn" id="chatNavBtn" onclick="openChat()">Chat</button>
+        <button class="navbtn" id="chatNavBtn"
+            onclick="selectNav(this); openChat()">Chat</button>
 
-        <button class="navbtn" id="profileNavBtn" onclick="openProfile()">Profile</button>
+        <button class="navbtn" id="profileNavBtn"
+            onclick="selectNav(this); openProfile()">Profile</button>
 
         <span class="status green" id="onlineStatus">
             🟢 Members Online: <span id="onlineCount">1</span>
@@ -268,7 +271,8 @@ button:hover { filter: brightness(1.2); }
             ⚪ Members: <span id="totalCount">1</span>
         </span>
 
-        <button class="navbtn" id="signInBtn" onclick="handleAuthButton()">Sign in</button>
+        <button class="navbtn" id="signInBtn"
+            onclick="selectNav(this); handleAuthButton()">Sign in</button>
     </div>
 </header>
 
@@ -433,6 +437,15 @@ let anonymousSignInStarted = false;
 
 const signInBtn = document.getElementById("signInBtn");
 const chatStatus = document.getElementById("chatStatus");
+
+/* NAVIGATION BUTTON SELECTION */
+function selectNav(button) {
+    document.querySelectorAll(".navbtn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+}
 
 function refreshSignIn() {
     signInBtn.style.display = "inline-block";
@@ -780,6 +793,7 @@ refreshSignIn();
 renderProfile();
 checkChatAccess();
 
+window.selectNav = selectNav;
 window.signIn = signIn;
 window.signOut = signOut;
 window.handleAuthButton = handleAuthButton;
