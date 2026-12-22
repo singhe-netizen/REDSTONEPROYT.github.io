@@ -7,764 +7,677 @@
 <title>REDSTONEPROYT</title>
 
 <style>
-* { box-sizing: border-box; }
-
-body {
-    margin: 0;
-    background: #101116;
-    color: white;
-    font-family: Arial, sans-serif;
-}
-
-button, input { font-family: inherit; }
-
-button {
-    cursor: pointer;
-    color: white;
-    border: none;
-    border-radius: 9px;
-    padding: 12px 16px;
-    background: #303342;
-}
-
-button:hover { filter: brightness(1.2); }
-
-.topbar {
-    min-height: 76px;
-    padding: 12px 20px;
-    background: #171820;
-    border-bottom: 2px solid #292c3a;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    white-space: nowrap;
-    overflow-x: auto;
-}
-
-.logo { font-size: 23px; font-weight: bold; }
-.logo span { color: red; }
-
-.navright {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.navbtn {
-    background: transparent;
-    font-size: 14px;
-    padding: 8px;
-    color: white;
-}
-
-.navbtn.active {
-    color: #ffeb3b;
-}
-
-.status { font-size: 12px; font-weight: bold; }
-.green { color: #00e878; }
-
-.layout {
-    display: grid;
-    grid-template-columns: 230px minmax(0, 1fr);
-    min-height: calc(100vh - 76px);
-}
-
-.sidebar {
-    background: #171820;
-    padding: 15px;
-    border-right: 2px solid #292c3a;
-}
-
-.sidebar h3 { color: #aaaec0; }
-
-.empty {
-    color: #aaa;
-    padding: 16px 4px;
-    font-size: 14px;
-}
-
-.addbtn {
-    background: #155df5;
-    width: 100%;
-    margin-top: 10px;
-}
-
-.main { min-width: 0; }
-.page { display: none; }
-.page.active { display: block; }
-
-.hero {
-    min-height: 490px;
-    padding: 45px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    text-align: center;
-    background: linear-gradient(#193d91, #536fc7 55%, #244a28);
-}
-
-.hero h1 {
-    font-size: clamp(30px, 5vw, 60px);
-    text-shadow: 4px 4px red, 6px 6px black;
-}
-
-.welcome {
-    background: #171820;
-    border: 2px solid #393c4c;
-    border-radius: 20px;
-    padding: 24px;
-    max-width: 600px;
-    width: 95%;
-}
-
-.welcome p { color: #ccc; line-height: 1.6; }
-
-.profileArea {
-    padding: 25px;
-    max-width: 600px;
-}
-
-.profileArea input {
-    width: 100%;
-    padding: 14px;
-    margin: 8px 0;
-    background: #242633;
-    color: white;
-    border: 1px solid #45495a;
-    border-radius: 9px;
-}
-
-.warning { color: #ffca58; font-size: 13px; }
-
-.uploadBox {
-    border: 2px dashed #666b7c;
-    border-radius: 13px;
-    padding: 35px 10px;
-    text-align: center;
-    margin: 20px 0;
-}
-
-.uploadBox input {
-    background: transparent;
-    border: none;
-}
-
-.avatar {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    object-fit: cover;
-    background: #303342;
-    border: 3px solid #a51f2b;
-}
-
-.chatTitle {
-    background: #20222d;
-    padding: 18px;
-    font-weight: bold;
-}
-
-.chatStatus {
-    padding: 8px 18px;
-    font-size: 12px;
-    color: #ffca58;
-    background: #20222d;
-}
-
-.messages {
-    height: 55vh;
-    overflow-y: auto;
-    padding: 18px;
-}
-
-.bubble {
-    background: #303342;
-    border-radius: 12px;
-    padding: 12px;
-    margin: 10px 0;
-    max-width: 80%;
-    overflow-wrap: anywhere;
-}
-
-.mine {
-    background: #a51f2b;
-    margin-left: auto;
-}
-
-.sender {
-    font-size: 12px;
-    color: #ddd;
-    margin-bottom: 5px;
-}
-
-.inputArea {
-    display: flex;
-    padding: 12px;
-    gap: 8px;
-    background: #171820;
-}
-
-.inputArea input {
-    flex: 1;
-    min-width: 0;
-    padding: 14px;
-    border: 1px solid #444;
-    border-radius: 9px;
-    background: #252735;
-    color: white;
-}
-
-.send { background: #155df5; }
-.locked { text-align: center; padding: 60px 20px; }
-
-@media(max-width: 600px) {
-    .layout {
-        grid-template-columns: 115px minmax(0,1fr);
-    }
-    .sidebar { padding: 7px; }
-    .sidebar h3 { font-size: 12px; }
-    .addbtn {
-        font-size: 12px;
-        padding: 10px 4px;
-    }
+*{box-sizing:border-box}
+body{margin:0;background:#101116;color:white;font-family:Arial,sans-serif}
+button,input{font-family:inherit}
+button{cursor:pointer;color:white;border:0;border-radius:9px;padding:12px 16px;background:#303342}
+button:hover{filter:brightness(1.2)}
+.topbar{min-height:76px;padding:12px 20px;background:#171820;border-bottom:2px solid #292c3a;display:flex;align-items:center;justify-content:space-between;gap:15px;white-space:nowrap;overflow-x:auto}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:red}
+.navright{display:flex;align-items:center;gap:10px}
+.navbtn{background:transparent;font-size:14px;padding:8px;color:white}
+.navbtn.active{color:#ffeb3b}
+.status{font-size:12px;font-weight:bold}
+.green{color:#00e878}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100vh - 76px)}
+.sidebar{background:#171820;padding:15px;border-right:2px solid #292c3a}
+.sidebar h3{color:#aaaec0}
+.empty{color:#aaa;padding:16px 4px;font-size:14px}
+.addbtn{background:#155df5;width:100%;margin-top:10px}
+.main{min-width:0}
+.page{display:none}
+.page.active{display:block}
+.hero{min-height:490px;padding:45px 20px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:linear-gradient(#193d91,#536fc7 55%,#244a28)}
+.hero h1{font-size:clamp(30px,5vw,60px);text-shadow:4px 4px red,6px 6px black}
+.welcome{background:#171820;border:2px solid #393c4c;border-radius:20px;padding:24px;max-width:600px;width:95%}
+.welcome p{color:#ccc;line-height:1.6}
+.profileArea{padding:25px;max-width:650px}
+.profileArea input{width:100%;padding:14px;margin:8px 0;background:#242633;color:white;border:1px solid #45495a;border-radius:9px}
+.warning{color:#ffca58;font-size:13px}
+.uploadBox{border:2px dashed #666b7c;border-radius:13px;padding:25px 10px;text-align:center;margin:20px 0}
+.uploadBox input{background:transparent;border:0}
+.avatar{width:100px;height:100px;border-radius:50%;object-fit:cover;background:#303342;border:3px solid #a51f2b}
+.panel{background:#20222d;border:1px solid #383b4b;border-radius:13px;padding:15px;margin:15px 0}
+.settingsButton{display:block;width:100%;text-align:left;margin:12px 0;background:#242633;border:1px solid #45495a}
+.requestCard{background:#20222d;border:1px solid #45495a;border-radius:12px;padding:14px;margin:12px 0}
+.accept{background:#168b50;margin-right:7px}
+.reject{background:#a51f2b}
+.chatTitle{background:#20222d;padding:18px;font-weight:bold}
+.chatStatus{padding:8px 18px;font-size:12px;color:#ffca58;background:#20222d}
+.messages{height:55vh;overflow-y:auto;padding:18px}
+.bubble{background:#303342;border-radius:12px;padding:12px;margin:10px 0;max-width:80%;overflow-wrap:anywhere}
+.mine{background:#a51f2b;margin-left:auto}
+.sender{font-size:12px;color:#ddd;margin-bottom:5px}
+.inputArea{display:flex;padding:12px;gap:8px;background:#171820}
+.inputArea input{flex:1;min-width:0;padding:14px;border:1px solid #444;border-radius:9px;background:#252735;color:white}
+.send{background:#155df5}
+.locked{text-align:center;padding:60px 20px}
+@media(max-width:600px){
+.layout{grid-template-columns:115px minmax(0,1fr)}
+.sidebar{padding:7px}
+.sidebar h3{font-size:12px}
+.addbtn{font-size:12px;padding:10px 4px}
 }
 </style>
 </head>
 
 <body>
-
 <header class="topbar">
     <div class="logo">🔴 REDSTONE<span>PROYT</span></div>
-
     <div class="navright">
-        <button class="navbtn" id="chatNavBtn"
-            onclick="selectNav(this); openChat()">Chat</button>
-
-        <button class="navbtn" id="profileNavBtn"
-            onclick="selectNav(this); openProfile()">Profile</button>
-
-        <span class="status green" id="onlineStatus">
-            🟢 Members Online: <span id="onlineCount">1</span>
-        </span>
-
-        <span class="status" id="totalStatus">
-            ⚪ Members: <span id="totalCount">1</span>
-        </span>
-
-        <button class="navbtn" id="signInBtn"
-            onclick="selectNav(this); handleAuthButton()">Sign in</button>
+        <button class="navbtn" id="chatNavBtn" onclick="selectNav(this);openChat()">Chat</button>
+        <button class="navbtn" id="settingsNavBtn" onclick="selectNav(this);openSettings()">Settings</button>
+        <span class="status green" id="onlineStatus">🟢 Members Online: <span id="onlineCount">1</span></span>
+        <span class="status" id="totalStatus">⚪ Members: <span id="totalCount">1</span></span>
+        <button class="navbtn" id="signInBtn" onclick="selectNav(this);handleAuthButton()">Sign in</button>
     </div>
 </header>
 
 <div class="layout">
+<aside class="sidebar">
+    <h3>My Friends</h3>
+    <div class="empty" id="friendsList">No friends yet :(</div>
+    <button class="addbtn" onclick="addFriends()">➕ Add Friends</button>
+</aside>
 
-    <aside class="sidebar">
-        <h3>My Friends</h3>
-        <div class="empty" id="friendsList">No friends yet :(</div>
-        <button class="addbtn" onclick="addFriends()">➕ Add Friends</button>
-    </aside>
+<main class="main">
 
-    <main class="main">
+<section id="homePage" class="page active">
+    <div class="hero">
+        <h1>🔴 REDSTONEPROYT</h1>
+        <h2>Chat • Connect • Make Friends</h2>
+        <div class="welcome">
+            <h2>WELCOME TO MY WORLD!</h2>
+            <p>Gaming | BLOXD | Coding | Edits</p>
+            <p>Meet friends and enjoy the community!</p>
+        </div>
+    </div>
+</section>
 
-        <section id="homePage" class="page active">
-            <div class="hero">
-                <h1>🔴 REDSTONEPROYT</h1>
-                <h2>Chat • Connect • Make Friends</h2>
+<section id="settingsPage" class="page">
+    <div class="profileArea">
+        <h1>⚙️ Settings</h1>
+        <button class="settingsButton" onclick="openProfile()">👤 Profile</button>
+        <button class="settingsButton" onclick="showRequests()">📩 Friend Requests</button>
+    </div>
+</section>
 
-                <div class="welcome">
-                    <h2>WELCOME TO MY WORLD!</h2>
-                    <p>Gaming | BLOXD | Coding | Edits</p>
-                    <p>Meet friends and enjoy the community!</p>
-                </div>
+<section id="profilePage" class="page">
+    <div class="profileArea">
+        <h1>👤 Profile</h1>
+        <div id="profileSetup">
+            <h2>Create Your Profile</h2>
+            <input id="bloxdName" maxlength="30" placeholder="Enter your Bloxd name...">
+            <p class="warning">⚠️ Enter your BLOXD username.</p>
+            <div class="uploadBox">
+                <h2>🖼️ Upload Profile Picture</h2>
+                <input type="file" id="profileImage" accept="image/png,image/jpeg,image/webp,image/gif">
+                <div><img id="imagePreview" class="avatar" alt="Profile preview" style="display:none"></div>
             </div>
-        </section>
+            <button class="addbtn" onclick="saveProfile()">Done</button>
+        </div>
+        <div id="profileDisplay" style="display:none">
+            <img id="savedAvatar" class="avatar" alt="Profile picture">
+            <h2 id="savedName"></h2>
+            <p class="green">🟢 Profile completed</p>
+            <button onclick="editProfile()">✏️ Edit Profile</button>
+        </div>
+        <p id="profileMessage" class="warning"></p>
+    </div>
+</section>
 
-        <section id="profilePage" class="page">
-            <div class="profileArea">
-                <h1>👤 My Profile</h1>
+<section id="chatPage" class="page">
+    <div id="chatLocked" class="locked">
+        <h1>🔒 Chat Locked</h1>
+        <h3>Please sign in and create your profile first!</h3>
+        <button class="addbtn" onclick="openProfile()">Create Profile</button>
+    </div>
+    <div id="chatContent" style="display:none">
+        <div class="chatTitle">🌍 Public Chat</div>
+        <div class="chatStatus" id="chatStatus">Connecting to chat...</div>
+        <div class="messages" id="messages"></div>
+        <div class="inputArea">
+            <input id="messageInput" maxlength="300" placeholder="Type a message...">
+            <button class="send" id="sendButton" onclick="sendMessage()">➤</button>
+        </div>
+    </div>
+</section>
 
-                <div id="profileSetup">
-                    <h2>Create Your Profile</h2>
-                    <input id="bloxdName" maxlength="30" placeholder="Enter name...">
-                    <p class="warning">⚠️ Important: Add your BLOXD name!</p>
+<section id="addFriendsPage" class="page">
+    <div class="profileArea">
+        <h1>➕ Add Friends</h1>
+        <input id="friendName" maxlength="30" placeholder="Enter Bloxd Name....">
+        <p>Send a friend request to another REDSTONEPROYT user.</p>
+        <button class="addbtn" id="requestButton" onclick="sendRequest()">Send Friend Request</button>
+        <p id="requestMessage" class="warning"></p>
+    </div>
+</section>
 
-                    <div class="uploadBox">
-                        <h2>🖼️ Upload Profile Picture</h2>
-                        <input type="file" id="profileImage"
-                            accept="image/png,image/jpeg,image/webp,image/gif">
-                        <div>
-                            <img id="imagePreview" class="avatar"
-                                alt="Profile preview" style="display:none">
-                        </div>
-                    </div>
+<section id="requestsPage" class="page">
+    <div class="profileArea">
+        <h1>📩 Friend Requests</h1>
+        <div id="incomingRequests">No friend requests yet :(</div>
+    </div>
+</section>
 
-                    <button class="addbtn" onclick="saveProfile()">Done</button>
-                </div>
-
-                <div id="profileDisplay" style="display:none">
-                    <img id="savedAvatar" class="avatar" alt="Profile picture">
-                    <h2 id="savedName"></h2>
-                    <p class="green">🟢 Profile completed</p>
-                    <button onclick="editProfile()">✏️ Edit Profile</button>
-                </div>
-
-                <p id="profileMessage" class="warning"></p>
-            </div>
-        </section>
-
-        <section id="chatPage" class="page">
-            <div id="chatLocked" class="locked">
-                <h1>🔒 Chat Locked</h1>
-                <h3>Please sign in and create your profile first!</h3>
-                <button class="addbtn" onclick="openProfile()">Create Profile</button>
-            </div>
-
-            <div id="chatContent" style="display:none">
-                <div class="chatTitle">🌍 Public Chat</div>
-                <div class="chatStatus" id="chatStatus">Connecting to chat...</div>
-                <div class="messages" id="messages"></div>
-
-                <div class="inputArea">
-                    <input id="messageInput" maxlength="300"
-                        placeholder="Type a message...">
-                    <button class="send" id="sendButton"
-                        onclick="sendMessage()">➤</button>
-                </div>
-            </div>
-        </section>
-
-        <section id="addFriendsPage" class="page">
-            <div class="profileArea">
-                <h1>➕ Add Friends</h1>
-                <input id="friendName" placeholder="Enter name...">
-                <p>you can have over 100 friend in my web :D</p>
-                <p class="warning">Maximum pending requests: 100k</p>
-                <button class="addbtn" onclick="sendRequest()">Send Friend Request</button>
-                <p id="requestMessage"></p>
-            </div>
-        </section>
-
-    </main>
+</main>
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {getAuth,signInAnonymously,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import {
-    getAuth,
-    signInAnonymously,
-    onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
-import {
-    getFirestore,
-    collection,
-    addDoc,
-    query,
-    orderBy,
-    limit,
-    onSnapshot,
-    serverTimestamp
+    getFirestore,collection,addDoc,query,orderBy,limit,onSnapshot,
+    serverTimestamp,where,getDocs,doc,setDoc,updateDoc
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-const firebaseConfig = {
-    apiKey: "AIzaSyB6a_l11LNtDKueIsyJIr1dPiddQ3rXpXk",
-    authDomain: "redstoneproyt-a6cb2.firebaseapp.com",
-    projectId: "redstoneproyt-a6cb2",
-    storageBucket: "redstoneproyt-a6cb2.firebasestorage.app",
-    messagingSenderId: "913743974664",
-    appId: "1:913743974664:web:40a37a1c52f2d5fc84dcbd",
-    measurementId: "G-44R08X39K0"
+const firebaseConfig={
+    apiKey:"AIzaSyB6a_l11LNtDKueIsyJIr1dPiddQ3rXpXk",
+    authDomain:"redstoneproyt-a6cb2.firebaseapp.com",
+    projectId:"redstoneproyt-a6cb2",
+    storageBucket:"redstoneproyt-a6cb2.firebasestorage.app",
+    messagingSenderId:"913743974664",
+    appId:"1:913743974664:web:40a37a1c52f2d5fc84dcbd",
+    measurementId:"G-44R08X39K0"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-const pages = ["homePage", "profilePage", "chatPage", "addFriendsPage"];
+const pages=["homePage","settingsPage","profilePage","chatPage","addFriendsPage","requestsPage"];
 
-function getSaved(key, fallback) {
-    try {
-        const value = localStorage.getItem(key);
-        return value === null ? fallback : JSON.parse(value);
-    } catch {
-        return fallback;
-    }
+function getSaved(key,fallback){
+    try{
+        const value=localStorage.getItem(key);
+        return value===null?fallback:JSON.parse(value);
+    }catch{return fallback;}
 }
 
-let signedIn = localStorage.getItem("redstoneSignedIn") === "true";
-let profile = getSaved("redstoneProfile", null);
-let firebaseUser = null;
-let messagesUnsubscribe = null;
-let anonymousSignInStarted = false;
-let messages = [];
-let selectedImage = "";
+let signedIn=localStorage.getItem("redstoneSignedIn")==="true";
+let profile=getSaved("redstoneProfile",null);
+let firebaseUser=null;
+let messagesUnsubscribe=null;
+let requestsUnsubscribe=null;
+let friendsUnsubscribe=null;
+let anonymousSignInStarted=false;
+let messages=[];
+let selectedImage="";
 
-const signInBtn = document.getElementById("signInBtn");
-const chatStatus = document.getElementById("chatStatus");
+const signInBtn=document.getElementById("signInBtn");
+const chatStatus=document.getElementById("chatStatus");
 
-function selectNav(button) {
-    document.querySelectorAll(".navbtn").forEach(btn => {
-        btn.classList.remove("active");
-    });
-    button.classList.add("active");
+function selectNav(button){
+    document.querySelectorAll(".navbtn").forEach(btn=>btn.classList.remove("active"));
+    if(button)button.classList.add("active");
 }
 
-function refreshSignIn() {
-    signInBtn.style.display = "inline-block";
-    signInBtn.textContent = signedIn ? "Sign out" : "Sign in";
-
-    document.getElementById("chatNavBtn").style.display =
-        signedIn ? "inline-block" : "none";
-
-    document.getElementById("profileNavBtn").style.display =
-        signedIn ? "inline-block" : "none";
-
-    document.getElementById("onlineStatus").style.display =
-        signedIn ? "inline-block" : "none";
-
-    document.getElementById("totalStatus").style.display =
-        signedIn ? "inline-block" : "none";
+function refreshSignIn(){
+    signInBtn.textContent=signedIn?"Sign out":"Sign in";
+    document.getElementById("chatNavBtn").style.display=signedIn?"inline-block":"none";
+    document.getElementById("settingsNavBtn").style.display=signedIn?"inline-block":"none";
+    document.getElementById("onlineStatus").style.display=signedIn?"inline-block":"none";
+    document.getElementById("totalStatus").style.display=signedIn?"inline-block":"none";
 }
 
-function setChatStatus(message) {
-    chatStatus.textContent = message;
-}
-
-function showPage(id) {
-    pages.forEach(page => {
-        document.getElementById(page).classList.remove("active");
-    });
+function showPage(id){
+    pages.forEach(page=>document.getElementById(page).classList.remove("active"));
     document.getElementById(id).classList.add("active");
 }
 
-function goHome() {
+function goHome(){
     showPage("homePage");
+    selectNav(null);
 }
 
-function signIn() {
-    signedIn = true;
-    localStorage.setItem("redstoneSignedIn", "true");
-
-    refreshSignIn();
-    checkChatAccess();
-
-    alert("You're signed in! Welcome to REDSTONEPROYT!");
-}
-
-function signOut() {
-    signedIn = false;
-    localStorage.removeItem("redstoneSignedIn");
-
-    refreshSignIn();
-    stopMessages();
-    renderProfile();
-    checkChatAccess();
-    goHome();
-
-    alert("You have signed out!");
-}
-
-function handleAuthButton() {
-    if (signedIn) {
-        signOut();
-    } else {
-        signIn();
-    }
-}
-
-function openProfile() {
-    showPage("profilePage");
-    renderProfile();
-}
-
-function openChat() {
-    showPage("chatPage");
-    checkChatAccess();
-}
-
-function addFriends() {
-    if (!checkAccess()) return;
-    showPage("addFriendsPage");
-}
-
-function checkAccess() {
-    if (!signedIn) {
+function checkAccess(){
+    if(!signedIn){
         alert("Please sign in first!");
         return false;
     }
     return true;
 }
 
-onAuthStateChanged(auth, user => {
-    if (user) {
-        firebaseUser = user;
-        checkChatAccess();
-    } else if (!anonymousSignInStarted) {
-        anonymousSignInStarted = true;
+function signIn(){
+    signedIn=true;
+    localStorage.setItem("redstoneSignedIn","true");
+    refreshSignIn();
+    checkChatAccess();
+    startFriendListeners();
+    alert("You're signed in! Welcome to REDSTONEPROYT!");
+}
 
-        signInAnonymously(auth).catch(error => {
+function signOut(){
+    signedIn=false;
+    localStorage.removeItem("redstoneSignedIn");
+    refreshSignIn();
+    stopMessages();
+    stopFriendListeners();
+    renderProfile();
+    checkChatAccess();
+    goHome();
+    alert("You have signed out!");
+}
+
+function handleAuthButton(){
+    if(signedIn)signOut();
+    else signIn();
+}
+
+function openSettings(){
+    if(!checkAccess())return;
+    showPage("settingsPage");
+}
+
+function openProfile(){
+    if(!checkAccess())return;
+    showPage("profilePage");
+    renderProfile();
+}
+
+function openChat(){
+    if(!checkAccess())return;
+    showPage("chatPage");
+    checkChatAccess();
+}
+
+function addFriends(){
+    if(!checkAccess())return;
+    showPage("addFriendsPage");
+}
+
+function showRequests(){
+    if(!checkAccess())return;
+    showPage("requestsPage");
+    startFriendListeners();
+}
+
+onAuthStateChanged(auth,user=>{
+    if(user){
+        firebaseUser=user;
+        checkChatAccess();
+        if(signedIn)startFriendListeners();
+        registerCurrentUser();
+    }else if(!anonymousSignInStarted){
+        anonymousSignInStarted=true;
+        signInAnonymously(auth).catch(error=>{
             console.error(error);
-            setChatStatus("Firebase sign-in failed: " + error.message);
+            setChatStatus("Firebase sign-in failed: "+error.message);
         });
     }
 });
 
-function checkChatAccess() {
-    const allowed = signedIn && profile && profile.name;
-
-    document.getElementById("chatLocked").style.display =
-        allowed ? "none" : "block";
-
-    document.getElementById("chatContent").style.display =
-        allowed ? "block" : "none";
-
-    if (allowed) {
-        if (firebaseUser) {
-            subscribeMessages();
-        } else {
-            setChatStatus("Connecting to Firebase...");
-        }
-    } else {
-        stopMessages();
-    }
+function setChatStatus(message){
+    chatStatus.textContent=message;
 }
 
-function renderProfile() {
-    const setup = document.getElementById("profileSetup");
-    const display = document.getElementById("profileDisplay");
+function checkChatAccess(){
+    const allowed=signedIn&&profile&&profile.name;
+    document.getElementById("chatLocked").style.display=allowed?"none":"block";
+    document.getElementById("chatContent").style.display=allowed?"block":"none";
+    if(allowed){
+        if(firebaseUser)subscribeMessages();
+        else setChatStatus("Connecting to Firebase...");
+    }else stopMessages();
+}
 
-    if (!signedIn) {
-        setup.style.display = "none";
-        display.style.display = "none";
+function renderProfile(){
+    const setup=document.getElementById("profileSetup");
+    const display=document.getElementById("profileDisplay");
 
-        document.getElementById("profileMessage").textContent =
-            "🔒 Please sign in first to create your profile!";
+    if(!signedIn){
+        setup.style.display="none";
+        display.style.display="none";
+        document.getElementById("profileMessage").textContent="🔒 Please sign in first!";
         return;
     }
 
-    document.getElementById("profileMessage").textContent = "";
-
-    if (profile && profile.name) {
-        setup.style.display = "none";
-        display.style.display = "block";
-
-        document.getElementById("savedName").textContent = profile.name;
-
-        const avatar = document.getElementById("savedAvatar");
-        avatar.src = profile.image || "";
-        avatar.style.display = profile.image ? "block" : "none";
-    } else {
-        setup.style.display = "block";
-        display.style.display = "none";
+    document.getElementById("profileMessage").textContent="";
+    if(profile&&profile.name){
+        setup.style.display="none";
+        display.style.display="block";
+        document.getElementById("savedName").textContent=profile.name;
+        const avatar=document.getElementById("savedAvatar");
+        avatar.src=profile.image||"";
+        avatar.style.display=profile.image?"block":"none";
+    }else{
+        setup.style.display="block";
+        display.style.display="none";
     }
 }
 
-document.getElementById("profileImage").addEventListener("change", event => {
-    const file = event.target.files[0];
-    if (!file) return;
-
-    if (file.size > 1024 * 1024) {
+document.getElementById("profileImage").addEventListener("change",event=>{
+    const file=event.target.files[0];
+    if(!file)return;
+    if(file.size>1024*1024){
         alert("Please choose an image smaller than 1 MB.");
-        event.target.value = "";
+        event.target.value="";
         return;
     }
-
-    const reader = new FileReader();
-
-    reader.onload = () => {
-        selectedImage = reader.result;
-
-        const preview = document.getElementById("imagePreview");
-        preview.src = selectedImage;
-        preview.style.display = "inline-block";
+    const reader=new FileReader();
+    reader.onload=()=>{
+        selectedImage=reader.result;
+        const preview=document.getElementById("imagePreview");
+        preview.src=selectedImage;
+        preview.style.display="inline-block";
     };
-
     reader.readAsDataURL(file);
 });
 
-function saveProfile() {
-    if (!checkAccess()) return;
+async function registerCurrentUser(){
+    if(!firebaseUser||!profile||!profile.name)return;
+    try{
+        await setDoc(doc(db,"users",firebaseUser.uid),{
+            uid:firebaseUser.uid,
+            bloxdName:profile.name,
+            normalizedName:profile.name.toLowerCase(),
+            updatedAt:serverTimestamp()
+        },{merge:true});
+    }catch(error){
+        console.error("User registration error:",error);
+    }
+}
 
-    const name = document.getElementById("bloxdName").value.trim();
-
-    if (!name) {
+async function saveProfile(){
+    if(!checkAccess())return;
+    const name=document.getElementById("bloxdName").value.trim();
+    if(!name){
         alert("Please enter your BLOXD name!");
         return;
     }
-
-    const image = selectedImage || (profile && profile.image) || "";
-
-    try {
-        profile = { name, image };
-        localStorage.setItem("redstoneProfile", JSON.stringify(profile));
-    } catch {
+    const image=selectedImage||(profile&&profile.image)||"";
+    try{
+        profile={name,image};
+        localStorage.setItem("redstoneProfile",JSON.stringify(profile));
+    }catch{
         alert("Could not save profile. Try a smaller picture.");
         return;
     }
-
+    await registerCurrentUser();
     renderProfile();
     checkChatAccess();
-
     alert("Profile saved!");
 }
 
-function editProfile() {
-    if (!checkAccess()) return;
-
-    document.getElementById("profileSetup").style.display = "block";
-    document.getElementById("profileDisplay").style.display = "none";
-    document.getElementById("bloxdName").value = profile.name;
-
-    selectedImage = profile.image || "";
-
-    if (selectedImage) {
-        document.getElementById("imagePreview").src = selectedImage;
-        document.getElementById("imagePreview").style.display = "inline-block";
+function editProfile(){
+    if(!checkAccess())return;
+    document.getElementById("profileSetup").style.display="block";
+    document.getElementById("profileDisplay").style.display="none";
+    document.getElementById("bloxdName").value=profile?.name||"";
+    selectedImage=profile?.image||"";
+    if(selectedImage){
+        document.getElementById("imagePreview").src=selectedImage;
+        document.getElementById("imagePreview").style.display="inline-block";
     }
 }
 
-function subscribeMessages() {
-    if (!firebaseUser || !signedIn || !profile || !profile.name) return;
-    if (messagesUnsubscribe) return;
-
-    const messagesQuery = query(
-        collection(db, "messages"),
-        orderBy("createdAt", "asc"),
-        limit(100)
-    );
-
+function subscribeMessages(){
+    if(!firebaseUser||!signedIn||!profile?.name||messagesUnsubscribe)return;
+    const messagesQuery=query(collection(db,"messages"),orderBy("createdAt","asc"),limit(100));
     setChatStatus("🟢 Connected! Loading messages...");
-
-    messagesUnsubscribe = onSnapshot(messagesQuery, snapshot => {
-        messages = snapshot.docs.map(doc => ({
-            id: doc.id,
-            ...doc.data()
-        }));
-
+    messagesUnsubscribe=onSnapshot(messagesQuery,snapshot=>{
+        messages=snapshot.docs.map(item=>({id:item.id,...item.data()}));
         renderMessages();
         setChatStatus("🟢 Live public chat");
-
-    }, error => {
+    },error=>{
         console.error(error);
-        setChatStatus("Chat error: " + error.message);
+        setChatStatus("Chat error: "+error.message);
         stopMessages();
     });
 }
 
-function stopMessages() {
-    if (messagesUnsubscribe) {
+function stopMessages(){
+    if(messagesUnsubscribe){
         messagesUnsubscribe();
-        messagesUnsubscribe = null;
+        messagesUnsubscribe=null;
     }
 }
 
-async function sendMessage() {
-    if (!signedIn || !profile || !profile.name) {
-        checkChatAccess();
-        return;
-    }
-
-    if (!firebaseUser) {
-        alert("Still connecting to Firebase. Please wait a moment!");
-        return;
-    }
-
-    const input = document.getElementById("messageInput");
-    const text = input.value.trim();
-
-    if (!text) return;
-
-    if (text.length > 300) {
-        alert("Messages must be 300 characters or less.");
-        return;
-    }
-
-    const sendButton = document.getElementById("sendButton");
-    sendButton.disabled = true;
-
-    try {
-        await addDoc(collection(db, "messages"), {
-            uid: firebaseUser.uid,
-            name: profile.name,
-            text: text,
-            createdAt: serverTimestamp()
+async function sendMessage(){
+    if(!signedIn||!profile?.name){checkChatAccess();return;}
+    if(!firebaseUser){alert("Still connecting to Firebase. Please wait!");return;}
+    const input=document.getElementById("messageInput");
+    const messageText=input.value.trim();
+    if(!messageText)return;
+    const button=document.getElementById("sendButton");
+    button.disabled=true;
+    try{
+        await addDoc(collection(db,"messages"),{
+            uid:firebaseUser.uid,
+            name:profile.name,
+            text:messageText,
+            createdAt:serverTimestamp()
         });
-
-        input.value = "";
-
-    } catch (error) {
-        console.error(error);
-        alert("Message could not be sent: " + error.message);
-
-    } finally {
-        sendButton.disabled = false;
+        input.value="";
+    }catch(error){
+        alert("Message could not be sent: "+error.message);
+    }finally{
+        button.disabled=false;
     }
 }
 
-function renderMessages() {
-    const area = document.getElementById("messages");
+function renderMessages(){
+    const area=document.getElementById("messages");
     area.replaceChildren();
-
-    messages.forEach(message => {
-        const bubble = document.createElement("div");
-        bubble.className = "bubble";
-
-        if (message.uid === firebaseUser?.uid) {
-            bubble.classList.add("mine");
-        }
-
-        const sender = document.createElement("div");
-        sender.className = "sender";
-        sender.textContent = message.name || "Unknown";
-
-        const content = document.createElement("div");
-        content.textContent = message.text || "";
-
-        bubble.append(sender, content);
+    messages.forEach(message=>{
+        const bubble=document.createElement("div");
+        bubble.className="bubble";
+        if(message.uid===firebaseUser?.uid)bubble.classList.add("mine");
+        const sender=document.createElement("div");
+        sender.className="sender";
+        sender.textContent=message.name||"Unknown";
+        const content=document.createElement("div");
+        content.textContent=message.text||"";
+        bubble.append(sender,content);
         area.appendChild(bubble);
     });
-
-    area.scrollTop = area.scrollHeight;
+    area.scrollTop=area.scrollHeight;
 }
 
-document.getElementById("messageInput").addEventListener("keydown", event => {
-    if (event.key === "Enter") sendMessage();
+document.getElementById("messageInput").addEventListener("keydown",event=>{
+    if(event.key==="Enter")sendMessage();
 });
 
-function sendRequest() {
-    if (!checkAccess()) return;
+/* FRIEND REQUEST SYSTEM */
 
-    const name = document.getElementById("friendName").value.trim();
+async function sendRequest(){
+    if(!checkAccess())return;
+    if(!firebaseUser){alert("Connecting to Firebase. Try again in a moment.");return;}
 
-    if (!name) {
-        alert("Please enter a name!");
+    const name=document.getElementById("friendName").value.trim();
+    const message=document.getElementById("requestMessage");
+    if(!name){
+        message.textContent="Please enter a Bloxd name!";
         return;
     }
 
-    document.getElementById("requestMessage").textContent =
-        "Friend requests need their own shared database feature. Coming soon!";
+    if(name.toLowerCase()===profile.name.toLowerCase()){
+        message.textContent="You cannot send a friend request to yourself!";
+        return;
+    }
+
+    const button=document.getElementById("requestButton");
+    button.disabled=true;
+    message.textContent="Searching for player...";
+
+    try{
+        const usersQuery=query(
+            collection(db,"users"),
+            where("normalizedName","==",name.toLowerCase())
+        );
+        const result=await getDocs(usersQuery);
+
+        if(result.empty){
+            message.textContent="Player not found. They must sign in and create a profile first.";
+            return;
+        }
+
+        const target=result.docs[0].data();
+
+        if(target.uid===firebaseUser.uid){
+            message.textContent="That's your own account!";
+            return;
+        }
+
+        const existingQuery=query(
+            collection(db,"friendRequests"),
+            where("fromUid","==",firebaseUser.uid),
+            where("toUid","==",target.uid),
+            where("status","==","pending")
+        );
+        const existing=await getDocs(existingQuery);
+
+        if(!existing.empty){
+            message.textContent="You already sent this player a request!";
+            return;
+        }
+
+        await addDoc(collection(db,"friendRequests"),{
+            fromUid:firebaseUser.uid,
+            fromName:"confirmRedsWeb",
+            toUid:target.uid,
+            toName:target.bloxdName,
+            status:"pending",
+            createdAt:serverTimestamp()
+        });
+
+        message.textContent="✅ Friend request sent to "+target.bloxdName+"!";
+        document.getElementById("friendName").value="";
+    }catch(error){
+        console.error(error);
+        message.textContent="Could not send request: "+error.message;
+    }finally{
+        button.disabled=false;
+    }
+}
+
+function startFriendListeners(){
+    if(!firebaseUser||!signedIn)return;
+
+    if(!requestsUnsubscribe){
+        const incomingQuery=query(
+            collection(db,"friendRequests"),
+            where("toUid","==",firebaseUser.uid),
+            where("status","==","pending")
+        );
+        requestsUnsubscribe=onSnapshot(incomingQuery,snapshot=>{
+            renderIncomingRequests(snapshot.docs.map(item=>({id:item.id,...item.data()})));
+        },error=>console.error("Requests listener:",error));
+    }
+
+    if(!friendsUnsubscribe){
+        friendsUnsubscribe=onSnapshot(
+            collection(db,"users",firebaseUser.uid,"friends"),
+            snapshot=>{
+                const area=document.getElementById("friendsList");
+                area.replaceChildren();
+                if(snapshot.empty){
+                    area.textContent="No friends yet :(";
+                    return;
+                }
+                snapshot.forEach(item=>{
+                    const friend=document.createElement("div");
+                    friend.className="empty";
+                    friend.textContent="👤 "+(item.data().bloxdName||"Friend");
+                    area.appendChild(friend);
+                });
+            },
+            error=>console.error("Friends listener:",error)
+        );
+    }
+}
+
+function stopFriendListeners(){
+    if(requestsUnsubscribe){requestsUnsubscribe();requestsUnsubscribe=null;}
+    if(friendsUnsubscribe){friendsUnsubscribe();friendsUnsubscribe=null;}
+}
+
+function renderIncomingRequests(requests){
+    const area=document.getElementById("incomingRequests");
+    area.replaceChildren();
+
+    if(!requests.length){
+        area.textContent="No friend requests yet :(";
+        return;
+    }
+
+    requests.forEach(request=>{
+        const card=document.createElement("div");
+        card.className="requestCard";
+
+        const name=document.createElement("h3");
+        name.textContent=request.fromName||"Unknown player";
+
+        const info=document.createElement("p");
+        info.textContent="Wants to be your friend!";
+
+        const accept=document.createElement("button");
+        accept.className="accept";
+        accept.textContent="Accept";
+        accept.onclick=()=>acceptRequest(request);
+
+        const reject=document.createElement("button");
+        reject.className="reject";
+        reject.textContent="Reject";
+        reject.onclick=()=>rejectRequest(request);
+
+        card.append(name,info,accept,reject);
+        area.appendChild(card);
+    });
+}
+
+async function acceptRequest(request){
+    if(!firebaseUser||!signedIn)return;
+    try{
+        await updateDoc(doc(db,"friendRequests",request.id),{status:"accepted"});
+
+        await setDoc(doc(db,"users",firebaseUser.uid,"friends",request.fromUid),{
+            uid:request.fromUid,
+            bloxdName:request.fromName||"confirmRedsWeb",
+            addedAt:serverTimestamp()
+        });
+
+        await setDoc(doc(db,"users",request.fromUid,"friends",firebaseUser.uid),{
+            uid:firebaseUser.uid,
+            bloxdName:profile?.name||"Friend",
+            addedAt:serverTimestamp()
+        });
+
+        alert("Friend request accepted! 🎉");
+    }catch(error){
+        console.error(error);
+        alert("Could not accept request: "+error.message);
+    }
+}
+
+async function rejectRequest(request){
+    try{
+        await updateDoc(doc(db,"friendRequests",request.id),{status:"rejected"});
+    }catch(error){
+        alert("Could not reject request: "+error.message);
+    }
 }
 
 refreshSignIn();
 renderProfile();
 checkChatAccess();
 
-window.selectNav = selectNav;
-window.signIn = signIn;
-window.signOut = signOut;
-window.handleAuthButton = handleAuthButton;
-window.openChat = openChat;
-window.openProfile = openProfile;
-window.addFriends = addFriends;
-window.saveProfile = saveProfile;
-window.editProfile = editProfile;
-window.sendMessage = sendMessage;
-window.sendRequest = sendRequest;
-</script>
+if(signedIn&&firebaseUser)startFriendListeners();
 
+window.selectNav=selectNav;
+window.signIn=signIn;
+window.signOut=signOut;
+window.handleAuthButton=handleAuthButton;
+window.openChat=openChat;
+window.openSettings=openSettings;
+window.openProfile=openProfile;
+window.addFriends=addFriends;
+window.showRequests=showRequests;
+window.saveProfile=saveProfile;
+window.editProfile=editProfile;
+window.sendMessage=sendMessage;
+window.sendRequest=sendRequest;
+</script>
 </body>
 </html>
