@@ -193,7 +193,7 @@ button:hover { filter: brightness(1.2); }
             ⚪ Members: <span id="totalCount">1</span>
         </span>
 
-        <button class="navbtn" id="signInBtn" onclick="signIn()">Sign in</button>
+        <button class="navbtn" id="signInBtn" onclick="handleAuthButton()">Sign in</button>
     </div>
 </header>
 
@@ -349,13 +349,13 @@ let profile = getSaved("redstoneProfile", null);
 let firebaseUser = null;
 let messagesUnsubscribe = null;
 let anonymousSignInStarted = false;
-let authSettled = false;
 
 const signInBtn = document.getElementById("signInBtn");
 const chatStatus = document.getElementById("chatStatus");
 
 function refreshSignIn() {
-    signInBtn.style.display = signedIn ? "none" : "inline-block";
+    signInBtn.style.display = "inline-block";
+    signInBtn.textContent = signedIn ? "Sign out" : "Sign in";
 
     document.getElementById("chatNavBtn").style.display =
         signedIn ? "inline-block" : "none";
@@ -393,6 +393,27 @@ function signIn() {
     alert("You're signed in! Welcome to REDSTONEPROYT!");
 }
 
+function signOut() {
+    signedIn = false;
+    localStorage.removeItem("redstoneSignedIn");
+
+    refreshSignIn();
+    stopMessages();
+    renderProfile();
+    checkChatAccess();
+    goHome();
+
+    alert("You have signed out!");
+}
+
+function handleAuthButton() {
+    if (signedIn) {
+        signOut();
+    } else {
+        signIn();
+    }
+}
+
 function openProfile() {
     showPage("profilePage");
     renderProfile();
@@ -420,12 +441,10 @@ function checkAccess() {
 onAuthStateChanged(auth, user => {
     if (user) {
         firebaseUser = user;
-        authSettled = true;
         checkChatAccess();
     } else if (!anonymousSignInStarted) {
         anonymousSignInStarted = true;
         signInAnonymously(auth).catch(error => {
-            authSettled = true;
             console.error(error);
             setChatStatus("Firebase sign-in failed: " + error.message);
         });
@@ -541,7 +560,6 @@ function editProfile() {
     }
 }
 
-// Listen for new messages from every visitor.
 function subscribeMessages() {
     if (!firebaseUser || !signedIn || !profile || !profile.name) return;
     if (messagesUnsubscribe) return;
@@ -667,8 +685,10 @@ refreshSignIn();
 renderProfile();
 checkChatAccess();
 
-// Make functions available to the HTML buttons.
+// Make functions available to HTML buttons.
 window.signIn = signIn;
+window.signOut = signOut;
+window.handleAuthButton = handleAuthButton;
 window.openChat = openChat;
 window.openProfile = openProfile;
 window.addFriends = addFriends;
