@@ -58,7 +58,6 @@ button:hover { filter: brightness(1.2); }
     color: white;
 }
 
-/* SELECTED NAVIGATION BUTTON */
 .navbtn.active {
     color: #ffeb3b;
 }
@@ -68,17 +67,16 @@ button:hover { filter: brightness(1.2); }
 
 .layout {
     display: grid;
-    grid-template-columns: 230px minmax(0, 1fr) 260px;
+    grid-template-columns: 230px minmax(0, 1fr);
     min-height: calc(100vh - 76px);
 }
 
-.sidebar, .rightbar {
+.sidebar {
     background: #171820;
     padding: 15px;
+    border-right: 2px solid #292c3a;
 }
 
-.sidebar { border-right: 2px solid #292c3a; }
-.rightbar { border-left: 2px solid #292c3a; }
 .sidebar h3 { color: #aaaec0; }
 
 .empty {
@@ -123,14 +121,6 @@ button:hover { filter: brightness(1.2); }
 }
 
 .welcome p { color: #ccc; line-height: 1.6; }
-
-.panel {
-    background: #20222d;
-    border: 1px solid #383b4b;
-    border-radius: 13px;
-    padding: 15px;
-    margin-bottom: 15px;
-}
 
 .profileArea {
     padding: 25px;
@@ -230,13 +220,6 @@ button:hover { filter: brightness(1.2); }
 .send { background: #155df5; }
 .locked { text-align: center; padding: 60px 20px; }
 
-@media(max-width: 1000px) {
-    .layout {
-        grid-template-columns: 190px minmax(0,1fr);
-    }
-    .rightbar { display: none; }
-}
-
 @media(max-width: 600px) {
     .layout {
         grid-template-columns: 115px minmax(0,1fr);
@@ -305,17 +288,13 @@ button:hover { filter: brightness(1.2); }
 
                 <div id="profileSetup">
                     <h2>Create Your Profile</h2>
-
                     <input id="bloxdName" maxlength="30" placeholder="Enter name...">
-
                     <p class="warning">⚠️ Important: Add your BLOXD name!</p>
 
                     <div class="uploadBox">
                         <h2>🖼️ Upload Profile Picture</h2>
-
                         <input type="file" id="profileImage"
                             accept="image/png,image/jpeg,image/webp,image/gif">
-
                         <div>
                             <img id="imagePreview" class="avatar"
                                 alt="Profile preview" style="display:none">
@@ -351,7 +330,8 @@ button:hover { filter: brightness(1.2); }
                 <div class="inputArea">
                     <input id="messageInput" maxlength="300"
                         placeholder="Type a message...">
-                    <button class="send" id="sendButton" onclick="sendMessage()">➤</button>
+                    <button class="send" id="sendButton"
+                        onclick="sendMessage()">➤</button>
                 </div>
             </div>
         </section>
@@ -368,20 +348,6 @@ button:hover { filter: brightness(1.2); }
         </section>
 
     </main>
-
-    <aside class="rightbar">
-        <div class="panel">
-            <h3>🟢 Online Now</h3>
-            <p>🧑 RedstonePROYT</p>
-        </div>
-
-        <div class="panel">
-            <h3>⭐ Join Our Community!</h3>
-            <p>Be part of the REDSTONEPROYT community!</p>
-            <button class="addbtn" onclick="addFriends()">👥 Add Friends</button>
-        </div>
-    </aside>
-
 </div>
 
 <script type="module">
@@ -434,16 +400,16 @@ let profile = getSaved("redstoneProfile", null);
 let firebaseUser = null;
 let messagesUnsubscribe = null;
 let anonymousSignInStarted = false;
+let messages = [];
+let selectedImage = "";
 
 const signInBtn = document.getElementById("signInBtn");
 const chatStatus = document.getElementById("chatStatus");
 
-/* NAVIGATION BUTTON SELECTION */
 function selectNav(button) {
     document.querySelectorAll(".navbtn").forEach(btn => {
         btn.classList.remove("active");
     });
-
     button.classList.add("active");
 }
 
@@ -472,7 +438,6 @@ function showPage(id) {
     pages.forEach(page => {
         document.getElementById(page).classList.remove("active");
     });
-
     document.getElementById(id).classList.add("active");
 }
 
@@ -578,7 +543,6 @@ function renderProfile() {
 
         document.getElementById("profileMessage").textContent =
             "🔒 Please sign in first to create your profile!";
-
         return;
     }
 
@@ -598,8 +562,6 @@ function renderProfile() {
         display.style.display = "none";
     }
 }
-
-let selectedImage = "";
 
 document.getElementById("profileImage").addEventListener("change", event => {
     const file = event.target.files[0];
@@ -699,8 +661,6 @@ function stopMessages() {
         messagesUnsubscribe = null;
     }
 }
-
-let messages = [];
 
 async function sendMessage() {
     if (!signedIn || !profile || !profile.name) {
